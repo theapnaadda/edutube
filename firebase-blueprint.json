@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "Video": {
+      "title": "Video",
+      "description": "An educational video uploaded by an administrator.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Title of the video" },
+        "channelName": { "type": "string", "description": "Channel name of the YouTube video" },
+        "youtubeUrl": { "type": "string", "description": "Direct URL of the video" },
+        "videoId": { "type": "string", "description": "The 11-character YouTube video ID" },
+        "category": { "type": "string", "description": "Category of study (JEE, NEET, Class 11, etc.)" },
+        "description": { "type": "string", "description": "A summary or notes for the video lecture" },
+        "views": { "type": "number", "description": "Simulation tracker for popularity" },
+        "isTrending": { "type": "boolean", "description": "Whether highlighted in trending carousel" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "uploadedBy": { "type": "string", "description": "The Firebase User ID of the uploader" }
+      },
+      "required": ["title", "channelName", "youtubeUrl", "videoId", "category", "createdAt", "uploadedBy"]
+    }
+  },
+  "firestore": {
+    "videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "Educational videos database."
+    }
+  }
+}

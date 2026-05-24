@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.email == "thepremanshu@gmail.com";
+    }
+
+    function isValidVideo(video) {
+      return video.title is string && video.title.size() <= 200
+          && video.channelName is string && video.channelName.size() <= 100
+          && video.youtubeUrl is string && video.youtubeUrl.size() <= 500
+          && video.videoId is string && video.videoId.size() <= 50
+          && video.category is string && video.category.size() <= 50
+          && video.uploadedBy is string;
+    }
+
+    match /videos/{documentId} {
+      // Allow any visitor to read video data
+      allow read: if true;
+      
+      // Admin writes only
+      allow create: if isAdmin() && isValidVideo(request.resource.data) && request.resource.data.uploadedBy == request.auth.uid;
+      allow update: if isAdmin() && isValidVideo(request.resource.data);
+      allow delete: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Student Learning Platform",
+  "description": "A premium, Netflix-style student learning platform with JEE, NEET, Class 11, Class 12, and AI video courses, featuring a powerful admin panel and automated YouTube integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
